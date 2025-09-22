@@ -1,0 +1,19 @@
+# Переопределения для разработки
+# Этот файл автоматически используется docker-compose
+# и не должен коммититься в репозиторий
+
+services:
+  bot:
+    volumes:
+      # Монтируем исходный код для hot reload
+      - ./src:/app/src
+      - ./admin:/app/admin
+      - ./tests:/app/tests
+      - ./run_bot.py:/app/run_bot.py
+      - ./setup.py:/app/setup.py
+    environment:
+      # Включаем отладочный режим
+      - LOG_LEVEL=DEBUG
+      - PYTHONPATH=/app
+    # Перезапуск при изменении файлов
+    restart: "no"

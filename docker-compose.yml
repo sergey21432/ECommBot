@@ -1,0 +1,30 @@
+services:
+  # Telegram бот с SQLite
+  bot:
+    build: .
+    container_name: ecommerce_bot
+    environment:
+      # Переменные окружения для бота
+      - BOT_TOKEN=${BOT_TOKEN}
+      - DATABASE_URL=sqlite:////app/data/ecommerce_bot.db
+      - ADMIN_USER_ID=${ADMIN_USER_ID}
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    restart: unless-stopped
+
+  # Админ-панель (опционально)
+  admin:
+    build: .
+    container_name: ecommerce_admin
+    environment:
+      - DATABASE_URL=sqlite:////app/data/ecommerce_bot.db
+      - ADMIN_MODE=true
+    command: ["python", "-m", "admin.admin_commands"]
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    restart: unless-stopped
+    profiles:
+      - admin

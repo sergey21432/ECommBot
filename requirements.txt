@@ -1,0 +1,19 @@
+# Основные зависимости
+python-telegram-bot==22.4
+sqlalchemy==2.0.43
+loguru==0.7.3
+pydantic==2.11.9
+python-dotenv==1.1.1
+alembic==1.12.1
+
+# Дополнительные зависимости
+Pillow==11.3.0
+
+# Инструменты разработки (только для dev)
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+black>=25.9.0
+flake8>=6.0.0
+mypy>=1.5.0
+isort>=5.12.0

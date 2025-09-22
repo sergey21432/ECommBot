@@ -1,0 +1,61 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Python кэш
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# IDE файлы
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Логи
+*.log
+logs/
+
+# База данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Тесты
+tests/
+.pytest_cache/
+.coverage
+
+# Документация
+docs/
+*.md
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Временные файлы
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Конфигурационные файлы
+.env
+.env.local
+.env.production
+
+# Сборка
+build/
+dist/
+*.egg-info/
